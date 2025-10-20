@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diwali Wishes 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    #background-video {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: -1;
+      object-fit: cover;
+    }
+    
+    .greeting-container {
+      position: relative;
+      z-index: 10;
+      padding: 3rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 800px;
+      width: 90%;
+      margin: 0 auto;
+      transform: perspective(1000px) rotateX(5deg);
+      transition: all 0.5s ease;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      animation: glow 2s infinite alternate;
+    }
+    
+    .video-wrap {
+      margin-top: 30px;
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+    }
+    
+    video {
+      width: 90%;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(255, 165, 0, 0.6);
+    }
+    
+    .firework-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      animation: particleBurst 1.5s ease-out forwards;
+    }
+    
+    @keyframes particleBurst {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0);
+      }
+    }
+    
+    .diya {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at center, #ffeb3b, #ff9800);
+      border-radius: 50%;
+      box-shadow: 0 0 20px #ffeb3b, 0 0 40px #ff9800;
+      filter: blur(1px);
+      animation: float 3s infinite ease-in-out;
+    }
+    
+    .rangoli {
+      position: absolute;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, transparent 30%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.05) 40%, transparent 40%, transparent 50%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.05) 60%, transparent 60%, transparent 70%, rgba(255, 255, 255, 0.05) 70%, rgba(255, 255, 255, 0.05) 80%, transparent 80%);
+      z-index: -1;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff9800, 0 0 20px #ff9800; }
+      100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff9800, 0 0 40px #ff9800; }
+    }
+    
+    .lamp {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffeb3b;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b;
+      filter: blur(1px);
+      opacity: 0;
+      animation: twinkle 2s infinite;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    .greeting-text {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1s forwards 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .blessing {
+      font-size: 1.2rem;
+      margin-top: 2rem;
+      font-style: italic;
+      opacity: 0;
+      animation: fadeIn 1s forwards 1.5s;
+    }
+    
+    /* Styles for the hidden audio player */
+    #hiddenAudio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    /* Fake close button that doesn't actually work */
+    .fake-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10000;
+    }
+    
+    .fake-close:before, .fake-close:after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 2px;
+      background: white;
+    }
+    
+    .fake-close:before {
+      transform: rotate(45deg);
+    }
+    
+    .fake-close:after {
+      transform: rotate(-45deg);
+    }
+    
+    /* Modal dialog that can't be closed */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10001;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .modal h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    
+    .modal button {
+      padding: 10px 20px;
+      background: #ff9800;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <video id="background-video" autoplay loop muted>
+    <source src="background.mp4" type="video/mp4">
+  </video>
+  <div class="rangoli"></div>
+  
+  <div class="greeting-container">
+    <h1 id="greeting">Wish you a Happy Diwali! 🎇</h1>
+    <p class="greeting-text">May the divine light of Diwali spread into your life peace, prosperity, happiness, and good health.</p>
+    <p class="blessing">- May this festival of lights bring joy to you and your family -</p>
+  </div>
+  
+  <div class="video-wrap" id="videoWrap">
+    <div class="fake-close" id="fakeClose"></div>
+    <video id="prankVideo" autoplay loop>
+      <source src="celebrate.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  
+  <!-- Hidden audio element that will continue playing even if video is somehow closed -->
+  <audio id="hiddenAudio" loop>
+    <source src="celebrate.mp4" type="video/mp4">
+  </audio>
+  
+  <!-- Audio element for voice.mp3 -->
+  <audio id="voiceAudio">
+    <source src="voice.mp3" type="audio/mp3">
+  </audio>
+  
+  <!-- Fake error modal -->
+  <div class="modal" id="errorModal">
+    <h2>⚠️ System Error</h2>
+    <p>Unable to close this window. Please wait for system to respond...</p>
+    <div id="countdown">30</div>
+    <button id="fakeButton">Try Again</button>
+  </div>
+
+  <script>
+    // Helper to get URL query param
+    function getQueryParam(key) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(key) || "";
+    }
+    
+    // Function to speak user's name in Kannada
+    function speakUserName(name) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(name);
+        utterance.lang = 'kn-IN'; // Kannada language code
+        utterance.rate = 0.9;
+        
+        // When speech ends, play the voice.mp3 file
+        utterance.onend = function() {
+          playVoiceAudio();
+        };
+        
+        speechSynthesis.speak(utterance);
+      } else {
+        // If speech synthesis is not supported, just play the audio
+        playVoiceAudio();
+      }
+    }
+    
+    // Function to play voice.mp3
+    function playVoiceAudio() {
+      const voiceAudio = document.getElementById('voiceAudio');
+      voiceAudio.volume = 1.0;
+      voiceAudio.play().catch(err => {
+        console.warn("Audio playback prevented:", err);
+        // Add click event to play audio on user interaction if autoplay fails
+        document.body.addEventListener('click', () => {
+          voiceAudio.play();
+        }, { once: true });
+      });
+    }
+    
+    // Create animated firework bursts
+    function createFirework(clickX = null, clickY = null, big = false) {
+      const colors = ['#ff0844', '#ffb199', '#ffd700', '#00ff88', '#0088ff', '#ff00ff', '#fff', '#ff9800'];
+      const x = clickX !== null ? clickX : Math.random() * window.innerWidth;
+      const y = clickY !== null ? clickY : Math.random() * (window.innerHeight * 0.6);
+      
+      // Create burst particles
+      const particleCount = big ? 80 : 40;
+      const velocityMultiplier = big ? 1.5 : 1;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('firework-particle');
+        
+        const angle = (Math.PI * 2 * i) / particleCount;
+        const velocity = (60 + Math.random() * 120) * velocityMultiplier;
+        const xVel = Math.cos(angle) * velocity;
+        const yVel = Math.sin(angle) * velocity;
+        
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.boxShadow = `0 0 ${big ? 25 : 15}px ${colors[Math.floor(Math.random() * colors.length)]}`;
+        particle.style.width = big ? '6px' : '4px';
+        particle.style.height = big ? '6px' : '4px';
+        particle.style.setProperty('--x', xVel + 'px');
+        particle.style.setProperty('--y', yVel + 'px');
+        
+        document.body.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), big ? 2000 : 1500);
+      }
+    }
+    
+    // Launch fireworks periodically
+    function launchFireworks() {
+      createFirework();
+      setTimeout(launchFireworks, 600 + Math.random() * 1000);
+    }
+    
+    // Create decorative elements
+    function createDecorations() {
+      // Start continuous fireworks
+      launchFireworks();
+      
+      // Create diyas
+      for (let i = 0; i < 8; i++) {
+        const diya = document.createElement('div');
+        diya.classList.add('diya');
+        diya.style.left = `${Math.random() * 100}%`;
+        diya.style.top = `${Math.random() * 100}%`;
+        diya.style.animationDelay = `${Math.random() * 3}s`;
+        document.body.appendChild(diya);
+      }
+      
+      // Create lamps
+      for (let i = 0; i < 100; i++) {
+        const lamp = document.createElement('div');
+        lamp.classList.add('lamp');
+        lamp.style.left = `${Math.random() * 100}%`;
+        lamp.style.top = `${Math.random() * 100}%`;
+        lamp.style.animationDelay = `${Math.random() * 5}s`;
+        document.body.appendChild(lamp);
+      }
+    }
+    
+    // Show fake error modal
+    function showFakeError() {
+      document.getElementById('errorModal').style.display = 'flex';
+      let count = 30;
+      const countdownEl = document.getElementById('countdown');
+      
+      const interval = setInterval(() => {
+        count--;
+        countdownEl.textContent = count;
+        
+        if (count <= 0) {
+          clearInterval(interval);
+          document.getElementById('errorModal').style.display = 'none';
+        }
+      }, 1000);
+    }
+    
+    // Initialize decorations
+    createDecorations();
+    
+    // Click to create big firework
+    document.body.addEventListener('click', (e) => {
+      createFirework(e.clientX, e.clientY, true);
+    });
+
+    const name = getQueryParam("name").trim();
+const greetingEl = document.getElementById("greeting");
+const videoWrap = document.getElementById("videoWrap");
+const video = document.getElementById("prankVideo");
+const hiddenAudio = document.getElementById("hiddenAudio");
+const fakeClose = document.getElementById("fakeClose");
+const fakeButton = document.getElementById("fakeButton");
+
+// Capitalize first letter of name
+const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
+
+// Set greeting
+greetingEl.textContent = `Wish you a Happy Diwali ${capitalized} and to your family! 🪔✨`;
+
+// Speak user's name and then play voice.mp3
+if (name) {
+  speakUserName(name);
+}
+    
+    // Handle fake close button
+    fakeClose.addEventListener('click', function(e) {
+      e.preventDefault();
+      showFakeError();
+    });
+    
+    // Handle fake button
+    fakeButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('errorModal').style.display = 'none';
+    });
+
+    // Check if name is Manohar (case-insensitive)
+    if (name.toLowerCase() === "manohar") {
+      // Add prank-specific event listeners only for Manohar
+      
+      // Disable right-click
+      document.addEventListener('contextmenu', event => event.preventDefault());
+      
+      // Disable keyboard shortcuts
+      document.addEventListener('keydown', function(event) {
+        // Prevent F5, Ctrl+R, Alt+F4, Ctrl+W, Esc
+        if (event.key === 'F5' || 
+            (event.ctrlKey && event.key === 'r') || 
+            (event.altKey && event.key === 'F4') || 
+            (event.ctrlKey && event.key === 'w') ||
+            event.key === 'Escape') {
+          event.preventDefault();
+          showFakeError();
+          return false;
+        }
+      });
+      
+      // Set a slight delay for better surprise effect
+      setTimeout(() => {
+        // Request fullscreen
+        try {
+          const requestFullscreen = document.documentElement.requestFullscreen || 
+                                   document.documentElement.mozRequestFullScreen || 
+                                   document.documentElement.webkitRequestFullscreen || 
+                                   document.documentElement.msRequestFullscreen;
+          
+          if (requestFullscreen) {
+            requestFullscreen.call(document.documentElement);
+          }
+        } catch (err) {
+          console.warn("Fullscreen request failed:", err);
+        }
+        
+        // Show video
+        videoWrap.style.display = "flex";
+        
+        // Set maximum volume
+        video.volume = 1.0;
+        hiddenAudio.volume = 1.0;
+        
+        // Play both video and hidden audio
+        try {
+          // Try to play with user interaction
+          const videoPromise = video.play();
+          const audioPromise = hiddenAudio.play();
+          
+          // Handle video playback
+          if (videoPromise !== undefined) {
+            videoPromise.then(() => {
+              console.log("Video playback started");
+            }).catch(err => {
+              console.warn("Video autoplay prevented:", err);
+              // Try again with user interaction
+              document.body.addEventListener('click', () => {
+                video.play();
+              }, { once: true });
+            });
+          }
+          
+          // Handle audio playback
+          if (audioPromise !== undefined) {
+            audioPromise.then(() => {
+              console.log("Audio playback started");
+            }).catch(err => {
+              console.warn("Audio autoplay prevented:", err);
+              // Try again with user interaction
+              document.body.addEventListener('click', () => {
+                hiddenAudio.play();
+              }, { once: true });
+            });
+          }
+        } catch (err) {
+          console.warn("Playback error:", err);
+        }
+        
+        // Prevent back navigation
+        history.pushState(null, null, document.URL);
+        window.addEventListener('popstate', function() {
+          history.pushState(null, null, document.URL);
+          showFakeError();
+        });
+        
+      }, 2000); // 2 second delay for surprise
+    } else {
+      // For other names, hide the video and audio elements completely
+      videoWrap.style.display = "none";
+      video.pause();
+      hiddenAudio.pause();
+    }
+    
+    // Only prevent closing the tab/window if name is Manohar
+    if (name.toLowerCase() === "manohar") {
+      window.addEventListener('beforeunload', function(e) {
+        // This will show a confirmation dialog in most browsers
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+      });
+    }
+  </script>
+  
+  <footer style="position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, 0.8); font-size: 12px; z-index: 1000; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);">
+    made with ❤️ by $HD
+  </footer>
+</body>
+</html>
